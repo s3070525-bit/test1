@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孕哺兒 Mamacare｜行銷策略分析報告</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F0;
+    --blush: #E8C4B8;
+    --rose: #C4745A;
+    --deep: #3A2420;
+    --sage: #7A9E7E;
+    --sage-light: #B8D4BB;
+    --gold: #C9A84C;
+    --warm-white: #FFFBF7;
+    --muted: #8A7570;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 450px; height: 450px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,116,90,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(122,158,126,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--blush);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', 'Noto Serif TC', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span {
+    color: var(--blush);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(250,246,240,0.65);
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(250,246,240,0.5);
+  }
+
+  .hero-meta-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--cream);
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-bottom: 2px;
+  }
+
+  /* NAV PILLS */
+  .nav-pills {
+    background: var(--warm-white);
+    border-bottom: 1px solid rgba(196,116,90,0.15);
+    padding: 0 60px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(58,36,32,0.06);
+  }
+
+  .nav-pills a {
+    display: inline-block;
+    padding: 18px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-pills a:hover {
+    color: var(--rose);
+    border-bottom-color: var(--rose);
+  }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  /* SECTION */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid rgba(58,36,32,0.08);
+  }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--rose);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 36px;
+    color: var(--deep);
+  }
+
+  /* BRAND STATUS CARDS */
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(196,116,90,0.2);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--blush));
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--rose);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-note {
+    font-size: 11px;
+    color: var(--sage);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  /* PROSE BLOCKS */
+  .prose-block {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--blush);
+  }
+
+  .prose-block h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .prose-block h3 .icon {
+    width: 32px; height: 32px;
+    background: var(--blush);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .prose-block p {
+    font-size: 14.5px;
+    color: #5A4540;
+    line-height: 1.9;
+  }
+
+  /* STRENGTH/WEAKNESS TAGS */
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .tag {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .tag.strength {
+    background: rgba(122,158,126,0.15);
+    color: #4A7A4E;
+    border: 1px solid rgba(122,158,126,0.35);
+  }
+
+  .tag.weakness {
+    background: rgba(196,116,90,0.12);
+    color: var(--rose);
+    border: 1px solid rgba(196,116,90,0.3);
+  }
+
+  .tag.neutral {
+    background: rgba(201,168,76,0.12);
+    color: #8A6A20;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* COMPETITOR TABLE */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .comp-table thead tr {
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .comp-table thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .comp-table tbody tr {
+    border-bottom: 1px solid rgba(58,36,32,0.08);
+    transition: background 0.15s;
+  }
+
+  .comp-table tbody tr:hover { background: rgba(232,196,184,0.12); }
+
+  .comp-table td {
+    padding: 16px 18px;
+    color: #5A4540;
+    vertical-align: top;
+  }
+
+  .comp-table td:first-child {
+    font-weight: 600;
+    color: var(--deep);
+    font-family: 'Noto Serif TC', serif;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .badge.high { background: rgba(196,116,90,0.15); color: var(--rose); }
+  .badge.mid { background: rgba(201,168,76,0.15); color: #8A6A20; }
+  .badge.low { background: rgba(122,158,126,0.15); color: #4A7A4E; }
+
+  /* STRATEGY CARDS */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .strategy-card {
+    background: var(--warm-white);
+    border-radius: 20px;
+    padding: 32px 28px;
+    border: 1px solid rgba(196,116,90,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .strategy-card .card-num {
+    position: absolute;
+    top: 20px; right: 24px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    color: rgba(196,116,90,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .strategy-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .strategy-card h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 12px;
+  }
+
+  .strategy-card p {
+    font-size: 13.5px;
+    color: #6A554F;
+    line-height: 1.85;
+  }
+
+  .strategy-card .card-kpi {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(58,36,32,0.08);
+    font-size: 12px;
+    color: var(--rose);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  /* AI SECTION special */
+  .ai-banner {
+    background: linear-gradient(135deg, var(--deep) 0%, #5A3430 100%);
+    border-radius: 24px;
+    padding: 48px 48px;
+    color: var(--cream);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-banner::before {
+    content: '✦';
+    position: absolute;
+    top: 20px; right: 40px;
+    font-size: 120px;
+    opacity: 0.05;
+    pointer-events: none;
+  }
+
+  .ai-banner h3 {
+    font-family: 'DM Serif Display', 'Noto Serif TC', serif;
+    font-size: 26px;
+    margin-bottom: 14px;
+    color: var(--blush);
+  }
+
+  .ai-banner p {
+    font-size: 14.5px;
+    line-height: 1.9;
+    color: rgba(250,246,240,0.8);
+    max-width: 680px;
+  }
+
+  .ai-features {
+    display: flex;
+    gap: 16px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .ai-feature {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(232,196,184,0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .ai-feature .af-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--blush);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .ai-feature p {
+    font-size: 13px;
+    color: rgba(250,246,240,0.75);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* EXTRA STRATEGIES */
+  .extra-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .extra-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 24px 28px;
+    border: 1px solid rgba(58,36,32,0.07);
+  }
+
+  .extra-item .ei-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--blush);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+    text-align: center;
+  }
+
+  .extra-item h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--deep);
+    margin-bottom: 8px;
+  }
+
+  .extra-item p {
+    font-size: 13.5px;
+    color: #6A554F;
+    line-height: 1.85;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    color: rgba(250,246,240,0.5);
+    text-align: center;
+    padding: 40px 60px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  footer strong {
+    color: var(--blush);
+  }
+
+  /* DIVIDER */
+  .ornament {
+    text-align: center;
+    color: var(--blush);
+    font-size: 18px;
+    letter-spacing: 12px;
+    margin: 20px 0 36px;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 768px) {
+    .hero, .nav-pills { padding-left: 24px; padding-right: 24px; }
+    .container { padding: 0 24px; }
+    section { padding: 56px 0; }
+    .prose-block { padding: 24px 20px; }
+    .ai-banner { padding: 32px 24px; }
+    .comp-table { font-size: 12px; }
+    .comp-table thead th, .comp-table td { padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">行銷策略分析報告 · 2026</div>
+  <h1>孕哺兒 <span>Mamacare</span><br>品牌行銷現況與策略</h1>
+  <p class="hero-sub">針對孕哺兒卵磷脂多機能營養顆粒，分析品牌網路現況、競品比較及全方位行銷建議</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><strong>主打產品</strong>卵磷脂多機能營養顆粒</div>
+    <div class="hero-meta-item"><strong>目標受眾</strong>備孕 / 孕婦 / 哺乳媽媽</div>
+    <div class="hero-meta-item"><strong>現行投放</strong>Google Ads / GB 廣告</div>
+    <div class="hero-meta-item"><strong>報告日期</strong>2026年4月</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-pills">
+  <a href="#brand-status">品牌現況</a>
+  <a href="#competitor">競品分析</a>
+  <a href="#wom-ai">口碑 + AI策略</a>
+  <a href="#extra">額外建議</a>
+</nav>
+
+<!-- SECTION 1: BRAND STATUS -->
+<section id="brand-status">
+  <div class="container">
+    <div class="section-eyebrow">Section 01</div>
+    <div class="section-title">孕哺兒品牌網路現況</div>
+
+    <!-- STATS ROW -->
+    <div class="status-grid">
+      <div class="stat-card">
+        <div class="stat-number">37,4K</div>
+        <div class="stat-label">Facebook 粉絲人數</div>
+        <div class="stat-note">互動率偏低約 0.37%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5,480</div>
+        <div class="stat-label">Instagram 追蹤者</div>
+        <div class="stat-note">共 528 則貼文</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">13年</div>
+        <div class="stat-label">蟬聯婦幼菁品大賞</div>
+        <div class="stat-note">最具品牌背書優勢</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">多通路</div>
+        <div class="stat-label">銷售佈點</div>
+        <div class="stat-note">藥局 / 婦嬰店 / 電商</div>
+      </div>
+    </div>
+
+    <div class="ornament">· · ·</div>
+
+    <div class="prose-block">
+      <h3><span class="icon">🌐</span>官方網站與電商表現</h3>
+      <p>孕哺兒官網（mamacare.com.tw）為品牌直營電商，產品線完整，涵蓋卵磷脂系列、哺多多媽媽茶、孕期葉酸、DHA、鈣鐵等全系列。商品介紹豐富，並蒐集大量真實媽咪口碑見證於頁面中，有利於消費者決策。惟網站設計較傳統，行動端體驗尚有優化空間，且 SEO 自然流量依賴程度高，若廣告停投，品牌能見度將明顯下降。產品也廣泛鋪貨至維康、俏媽咪、愛吾兒等第三方平台，有利觸及更廣客群。</p>
+      <div class="tag-group">
+        <span class="tag strength">✓ 口碑見證豐富</span>
+        <span class="tag strength">✓ 多平台鋪貨</span>
+        <span class="tag strength">✓ 婦產科月子中心推薦背書</span>
+        <span class="tag weakness">✗ Instagram 聲量偏弱</span>
+        <span class="tag weakness">✗ FB互動率不高</span>
+        <span class="tag weakness">✗ 自然SEO流量不穩定</span>
+      </div>
+    </div>
+
+    <div class="prose-block">
+      <h3><span class="icon">📱</span>社群媒體現況</h3>
+      <p>Facebook 粉絲專頁約 37,400 人按讚，但互動數偏低（約 137 人在談論），顯示粉絲黏著度有待提升。Instagram 僅約 5,480 位追蹤者，相較競品活力媽媽在 Facebook 的 77,000+ 粉絲明顯落後。內容以產品資訊和衛教知識為主，缺乏強感情連結的故事性內容。品牌有經營「哺乳直播衛教」及「媽媽教室」活動，是難得的社群互動亮點，但規模與頻率仍有加強空間。LINE 官方帳號與 1 對 1 營養師諮詢為品牌差異化服務，值得持續強化。</p>
+      <div class="tag-group">
+        <span class="tag strength">✓ 有線上衛教直播</span>
+        <span class="tag strength">✓ 1對1營養師諮詢服務</span>
+        <span class="tag weakness">✗ IG 聲量明顯不足</span>
+        <span class="tag weakness">✗ FB 互動率低</span>
+        <span class="tag neutral">△ 有媽媽教室活動但頻率不明</span>
+      </div>
+    </div>
+
+    <div class="prose-block">
+      <h3><span class="icon">🔍</span>搜尋與口碑聲量</h3>
+      <p>在 PTT、Dcard、痞客邦等媽媽社群，「孕哺兒」品牌名稱頻繁出現於各類卵磷脂評比文章中，通常排名前三，具備一定口碑基礎。主要正評集中在「口感好（香草/草莓風味）」、「粉末細緻好入口」、「婦產科推薦讓人安心」，也有哺乳媽媽分享使用有感的真實心得。然而部分比較文中，競品（如活力媽媽）在「塞奶有效性」上評價更突出，孕哺兒的粉末劑型在效果感知上相對弱勢，是需要透過內容行銷加強說明的核心議題。</p>
+      <div class="tag-group">
+        <span class="tag strength">✓ PTT/Dcard 有自然口碑</span>
+        <span class="tag strength">✓ 口感口碑佳</span>
+        <span class="tag weakness">✗ 效果有感度輸給膠囊競品</span>
+        <span class="tag neutral">△ 多元通路增加品牌曝光</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: COMPETITOR -->
+<section id="competitor">
+  <div class="container">
+    <div class="section-eyebrow">Section 02</div>
+    <div class="section-title">競品分析與網路現況比較</div>
+
+    <div class="prose-block" style="border-left-color: var(--sage); margin-bottom: 32px;">
+      <h3><span class="icon" style="background:var(--sage-light);">📊</span>主要競品概覽</h3>
+      <p>台灣孕哺卵磷脂市場主要競爭者包含：<strong>亞尼活力旗下「活力媽媽」</strong>（最大直接競品）、<strong>澳洲 Spring Leaf 綠芙</strong>（藥妝通路強勢）、<strong>台糖大豆卵磷脂</strong>（價格競爭者）以及<strong>人可和「好滋餵卵磷脂」</strong>（新興品牌），另有雀巢媽媽、萊萃美等跨品類競爭者。</p>
+    </div>
+
+    <div style="overflow-x:auto; border-radius: 16px; border: 1px solid rgba(58,36,32,0.1);">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>劑型</th>
+            <th>Facebook 聲量</th>
+            <th>IG 追蹤</th>
+            <th>PTT/Dcard 口碑</th>
+            <th>主要優勢</th>
+            <th>威脅程度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>孕哺兒<br><small style="color:var(--muted);font-weight:300;">Mamacare</small></td>
+            <td>粉末細顆粒</td>
+            <td>約 37,400 讚</td>
+            <td>約 5,480</td>
+            <td>排名前三，偏好口感</td>
+            <td>13年大賞、婦產科推薦、口感佳</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>活力媽媽<br><small style="color:var(--muted);font-weight:300;">亞尼活力</small></td>
+            <td>軟膠囊 1200mg</td>
+            <td>約 77,123 讚<br><span style="color:var(--rose);font-size:11px;">孕哺兒2倍↑</span></td>
+            <td>約 2,788<br>（母品牌帳號）</td>
+            <td>塞奶有效性評價最高，PTT 熱推</td>
+            <td>SNQ認證、婦產科代言、高劑量膠囊</td>
+            <td><span class="badge high">高度威脅</span></td>
+          </tr>
+          <tr>
+            <td>Spring Leaf<br><small style="color:var(--muted);font-weight:300;">澳洲綠芙</small></td>
+            <td>軟膠囊 1200mg</td>
+            <td>無台灣專屬粉專</td>
+            <td>低</td>
+            <td>中等，依賴藥妝通路</td>
+            <td>康是美/屈臣氏鋪貨廣、品牌知名度</td>
+            <td><span class="badge mid">中度威脅</span></td>
+          </tr>
+          <tr>
+            <td>台糖大豆<br><small style="color:var(--muted);font-weight:300;">卵磷脂</small></td>
+            <td>顆粒罐裝</td>
+            <td>台糖主帳號</td>
+            <td>低</td>
+            <td>性價比評價，負評集中在口感</td>
+            <td>超低價、品牌信任度、隨處可買</td>
+            <td><span class="badge mid">中度威脅</span></td>
+          </tr>
+          <tr>
+            <td>人可和好滋餵<br><small style="color:var(--muted);font-weight:300;">新興品牌</small></td>
+            <td>粉末</td>
+            <td>低</td>
+            <td>低</td>
+            <td>尚在建立口碑</td>
+            <td>97%非基改ADM來源、積極客服</td>
+            <td><span class="badge low">低度威脅</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:28px;" class="prose-block">
+      <h3><span class="icon">⚡</span>競爭態勢關鍵洞察</h3>
+      <p><strong>最大威脅：活力媽媽（亞尼活力）</strong>在 Facebook 聲量是孕哺兒的兩倍以上，PTT/Dcard 口碑以「塞奶有效」為核心訴求，並有婦產科醫師擔任代言人，行銷投資力道明顯更強。孕哺兒的核心差異化在於「連續13年婦幼菁品大賞」的品牌歷史、多元產品線生態系，以及粉末劑型對不擅長吞膠囊媽媽的友善設計，這些優勢在內容行銷上仍有放大空間。劑型差異（粉末 vs 膠囊）是目前最大的感知落差，需要透過科普內容加以說明與轉化。</p>
+      <div class="tag-group">
+        <span class="tag weakness">✗ FB聲量被活力媽媽大幅領先</span>
+        <span class="tag neutral">△ 劑型差異需持續教育市場</span>
+        <span class="tag strength">✓ 品牌歷史與醫療通路優勢明顯</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: WOM + AI -->
+<section id="wom-ai">
+  <div class="container">
+    <div class="section-eyebrow">Section 03</div>
+    <div class="section-title">口碑行銷 + AI 創意內容策略</div>
+
+    <div class="ai-banner">
+      <h3>✦ AI 輔助創意 × 口碑行銷整合方案</h3>
+      <p>結合 AI 生成歌曲、AI 廣告影片，搭配真實媽媽口碑擴散，可大幅降低製作成本，同時在媽媽族群高密度聚集的社群平台（Facebook 媽媽社團、Dcard、LINE 群組）建立真實可信的品牌共鳴，形成「廣告降本 + 口碑增值」的雙重效果。</p>
+      <div class="ai-features">
+        <div class="ai-feature">
+          <div class="af-label">AI 品牌歌曲</div>
+          <p>製作以「哺乳媽媽心聲」為主題的情感共鳴歌曲，用音樂傳遞品牌溫度，適合短影音背景音樂使用</p>
+        </div>
+        <div class="ai-feature">
+          <div class="af-label">AI 廣告影片</div>
+          <p>產出多個版本的 15–30 秒短影片，快速 A/B 測試不同訴求（防塞奶 / 口感 / 安心成分），降低製作成本 60%+</p>
+        </div>
+        <div class="ai-feature">
+          <div class="af-label">口碑擴散策略</div>
+          <p>鎖定真實媽媽 UGC、微型 KOL（母嬰部落客 / IG 媽媽帳號）進行有機擴散，強化 PTT/Dcard 自然搜尋聲量</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="card-num">01</div>
+        <div class="card-icon">🎵</div>
+        <h3>AI 品牌歌曲行銷</h3>
+        <p>以「媽媽的堅持」為主軸，製作溫柔情感風格的品牌歌曲，描述哺乳媽媽的辛苦與堅持，自然帶入孕哺兒相伴的角色。歌曲可作為 Reels / TikTok 背景音樂，引導媽媽自發使用，形成病毒式擴散。</p>
+        <div class="card-kpi">→ 預計提升品牌情感連結度，降低影片製作成本</div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="card-num">02</div>
+        <div class="card-icon">🎬</div>
+        <h3>AI 影片快速製作</h3>
+        <p>透過 AI 工具（如 HeyGen / Runway / Sora）快速產出多支廣告素材，針對不同 TA 痛點製作版本：「第一次塞奶的恐慌」、「凌晨4點擠奶的辛苦」、「婦產科推薦讓媽媽安心」。大幅縮短創意製作週期。</p>
+        <div class="card-kpi">→ 廣告製作成本降低 50-70%，素材更新頻率提升</div>
+      </div>
+
+      <div class="strategy-card">
+        <div class="card-num">03</div>
+        <div class="card-icon">💬</div>
+        <h3>真實媽媽口碑種草</h3>
+        <p>邀請真實消費者在 PTT（媽寶版）、Dcard（親子版）、Facebook 媽媽社團（蛇寶寶/龍寶寶群）分享使用心得。培育微型 KOL（500–5,000 追蹤 IG 媽媽帳號），以真實感取勝，建立有機搜尋口碑。</p>
+        <div class="card-kpi">→ 增強自然搜尋聲量，降低對付費廣告的依賴</div>
+      </div>
+
+    </div><!-- end strategy-grid -->
+
+    <!-- WOM DETAIL SECTION -->
+    <div style="margin-top: 48px;">
+      <div class="section-eyebrow" style="margin-bottom:12px;">口碑操作平台詳細規劃</div>
+      <h3 style="font-family:'Noto Serif TC',serif; font-size:22px; font-weight:700; color:var(--deep); margin-bottom:32px;">各平台切入角度與內容腳本</h3>
+
+      <!-- DCARD -->
+      <div style="margin-bottom: 36px;">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+          <div style="background:var(--deep); color:var(--cream); border-radius:12px; padding:10px 20px; font-family:'DM Serif Display',serif; font-size:20px; letter-spacing:1px;">Dcard</div>
+          <div>
+            <div style="font-size:13px; font-weight:600; color:var(--deep);">重「真實體驗」與「懶人包」</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">客群：年輕新手媽媽・重 CP 值・不喜歡生硬廣告 ｜ 版位：結婚板、懷孕板、親子板、育兒心得板</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(58,36,32,0.08);">
+            <div style="font-size:11px; letter-spacing:2px; color:var(--rose); font-weight:600; margin-bottom:10px; text-transform:uppercase;">詢問文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「塞奶地獄求救！大家有推薦好吃的卵磷脂嗎？」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">敘述自己快要塞奶或已有硬塊，之前吃的膠囊太大顆難吞，詢問網友有沒有推薦「粉狀」或「顆粒」好吸收的品牌，引導討論帶出孕哺兒優勢。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(58,36,32,0.08);">
+            <div style="font-size:11px; letter-spacing:2px; color:var(--rose); font-weight:600; margin-bottom:10px; text-transform:uppercase;">議題文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「懷孕中期營養品清單！這幾樣真的不能省」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">整理孕期各階段營養品（葉酸、鈣、卵磷脂），強調孕哺兒是老牌子且顆粒口感像零食，減少懷孕時的反胃感。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(58,36,32,0.08);">
+            <div style="font-size:11px; letter-spacing:2px; color:var(--rose); font-weight:600; margin-bottom:10px; text-transform:uppercase;">開箱文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「告別吞藥恐懼！孕哺兒卵磷脂顆粒開箱分享」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">拍攝產品倒在湯匙上的細節，強調香草口味好吃，可加在豆漿或優格裡，適合怕吞大膠囊的媽媽。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE01 -->
+      <div style="margin-bottom: 36px;">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+          <div style="background:#1A3A5C; color:var(--cream); border-radius:12px; padding:10px 20px; font-family:'DM Serif Display',serif; font-size:20px; letter-spacing:1px;">Mobile01</div>
+          <div>
+            <div style="font-size:13px; font-weight:600; color:var(--deep);">重「成分規格」與「理性比較」</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">客群：理性消費者・爸爸比例較高・重視品牌歷史與安全性 ｜ 版位：居家生活 > 親子 > 懷孕與媽咪</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(26,58,92,0.1);">
+            <div style="font-size:11px; letter-spacing:2px; color:#1A3A5C; font-weight:600; margin-bottom:10px; text-transform:uppercase;">詢問文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「請教關於哺乳期營養補充，孕哺兒這款評價如何？」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">詢問 PS（磷脂質絲胺酸）對寶寶發育是否有幫助，以及非基因改造原料的安全性，引發理性討論。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(26,58,92,0.1);">
+            <div style="font-size:11px; letter-spacing:2px; color:#1A3A5C; font-weight:600; margin-bottom:10px; text-transform:uppercase;">議題文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「別讓太太不開心！哺乳期必備的救命神隊友：卵磷脂比較」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">以先生視角撰寫，比較 GNC、萊萃美、孕哺兒，強調高劑量與顆粒劑型對不愛吞藥的太太很友善。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(26,58,92,0.1);">
+            <div style="font-size:11px; letter-spacing:2px; color:#1A3A5C; font-weight:600; margin-bottom:10px; text-transform:uppercase;">開箱文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「[開箱] 哺乳媽咪的補給品：孕哺兒卵磷脂多機能營養顆粒」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">詳細拍攝包裝背後的營養成分表，強調榮獲多次婦幼品牌獎項，以數據與認證增加理性信任感。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BABYHOME -->
+      <div style="margin-bottom: 36px;">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+          <div style="background:var(--sage); color:white; border-radius:12px; padding:10px 20px; font-family:'DM Serif Display',serif; font-size:20px; letter-spacing:1px;">BabyHome</div>
+          <div>
+            <div style="font-size:13px; font-weight:600; color:var(--deep);">重「共鳴分享」與「互助連結」</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">客群：資深媽咪・重視追奶與塞奶經驗・討論氛圍溫馨 ｜ 版位：懷孕討論區、產後哺乳心得、好康分享</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(122,158,126,0.2);">
+            <div style="font-size:11px; letter-spacing:2px; color:var(--sage); font-weight:600; margin-bottom:10px; text-transform:uppercase;">詢問文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「準備待產包，大家會帶哪一款卵磷脂去醫院？」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">提到聽說產後馬上要吃卵磷脂，詢問孕哺兒小包裝是否方便帶去月中，味道是否影響食慾。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(122,158,126,0.2);">
+            <div style="font-size:11px; letter-spacing:2px; color:var(--sage); font-weight:600; margin-bottom:10px; text-transform:uppercase;">議題文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「餵奶人生不簡單！分享我的追奶＋疏通小撇步」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">分享多喝水、定時排空，加上每天服用孕哺兒卵磷脂維持乳腺通暢，強調它是「哺乳媽咪的神隊友」。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(122,158,126,0.2);">
+            <div style="font-size:11px; letter-spacing:2px; color:var(--sage); font-weight:600; margin-bottom:10px; text-transform:uppercase;">開箱文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「終於找到能輕鬆堅持的營養品！孕哺兒香草風味開箱」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">分享哺乳兩胎的經驗，強調長年口碑、口感清爽不油膩，分享與大寶一起吃的溫馨畫面。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREADS -->
+      <div style="margin-bottom: 12px;">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
+          <div style="background:#1C1C1E; color:white; border-radius:12px; padding:10px 20px; font-family:'DM Serif Display',serif; font-size:20px; letter-spacing:1px;">Threads</div>
+          <div>
+            <div style="font-size:13px; font-weight:600; color:var(--deep);">重「金句」、「快節奏」與「負面共感」</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">客群：Z世代 / 年輕媽媽・喜歡短文字・重視情緒價值・討厭說教 ｜ 版位：個人串文（#孕婦 #哺乳 #育兒）</div>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px;">
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(28,28,30,0.1);">
+            <div style="font-size:11px; letter-spacing:2px; color:#1C1C1E; font-weight:600; margin-bottom:10px; text-transform:uppercase;">詢問文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「有沒有不用吞像恐龍蛋一樣大顆膠囊的卵磷脂？救救喉嚨細的me 🥹」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">直接抱怨某些品牌膠囊太難吞，留言區自然引導出孕哺兒顆粒劑型，以幽默感吸引共鳴與互動。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(28,28,30,0.1);">
+            <div style="font-size:11px; letter-spacing:2px; color:#1C1C1E; font-weight:600; margin-bottom:10px; text-transform:uppercase;">議題文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「有一種痛叫做塞奶，有一種救贖叫做孕哺兒。」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">短文字配產品照片，描述半夜石頭奶痛到想哭、吞了兩包顆粒隔天舒緩的心路歷程。強調「雖然貴一點點，但真的救命」。</p>
+          </div>
+          <div style="background:var(--warm-white); border-radius:14px; padding:24px; border:1px solid rgba(28,28,30,0.1);">
+            <div style="font-size:11px; letter-spacing:2px; color:#1C1C1E; font-weight:600; margin-bottom:10px; text-transform:uppercase;">開箱文</div>
+            <div style="font-size:14px; font-weight:700; color:var(--deep); margin-bottom:10px; font-family:'Noto Serif TC',serif;">「這真的不是零食嗎？這味道我可以！」</div>
+            <p style="font-size:13px; color:#6A554F; line-height:1.8;">拍一張有質感的產品特寫或服用短影片，強調味道像香草冰淇淋粉末，讓吃營養品變成每天的小確幸。</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end wom detail -->
+
+    <div style="height:40px;"></div>
+
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <div class="card-num">04</div>
+        <div class="card-icon">🩺</div>
+        <h3>專業形象內容強化</h3>
+        <p>以孕哺兒「連續13年婦幼菁品大賞」及婦產科推薦為核心，製作衛教科普內容（圖文 / 短影片），系統性說明「粉末卵磷脂 vs 膠囊」的差異，化解消費者對劑型的疑慮，強化高端品牌定位。</p>
+        <div class="card-kpi">→ 提升品牌信任度，縮小與競品的口碑差距</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: EXTRA STRATEGIES -->
+<section id="extra" style="border-bottom:none;">
+  <div class="container">
+    <div class="section-eyebrow">Section 04</div>
+    <div class="section-title">您可能尚未考慮的行銷策略建議</div>
+
+    <div class="extra-list">
+
+      <div class="extra-item">
+        <div class="ei-num">01</div>
+        <div>
+          <h4>🎁 待產包禮盒 × 彌月禮 聯名置入</h4>
+          <p>台灣媽媽高度重視「待產包清單」，孕哺兒可主動與月子中心、嬰兒品牌（如奶瓶、防溢乳墊品牌）合作，打入「媽媽送媽媽」的彌月禮或待產包禮盒，實現品牌體驗的第一觸點，同時拓展送禮商機。這類聯名禮盒在各大媽媽論壇具備高分享誘因。</p>
+        </div>
+      </div>
+
+      <div class="extra-item">
+        <div class="ei-num">02</div>
+        <div>
+          <h4>📚 SEO 知識內容行銷（Content Marketing）</h4>
+          <p>「塞奶怎麼辦」、「哺乳卵磷脂推薦」、「孕婦卵磷脂哪牌好」是媽媽群體高頻搜尋關鍵字，且目前由痞客邦部落客文章主導搜尋結果。建議孕哺兒建立官方「知識情報站」，系統性發布 SEO 優化文章，搶佔自然搜尋流量，長期降低對付費廣告的依賴，並建立品牌的專業公信力。</p>
+        </div>
+      </div>
+
+      <div class="extra-item">
+        <div class="ei-num">04</div>
+        <div>
+          <h4>📦 訂閱制 / 定期購方案</h4>
+          <p>哺乳期間媽媽需要長達數個月持續補充卵磷脂，非常適合推出「定期購方案」（如每月自動出貨9折優惠）。訂閱制可大幅提升客戶終身價值（LTV），穩定收入，同時降低再行銷廣告費用，也能增強品牌與消費者的長期關係。</p>
+        </div>
+      </div>
+
+      <div class="extra-item">
+        <div class="ei-num">05</div>
+        <div>
+          <h4>🤝 泌乳師 / 產後護理師 專業聯盟</h4>
+          <p>泌乳師在台灣媽媽群體中具備極高信任度，其推薦往往比廣告更有說服力。建議建立「孕哺兒專業推薦聯盟」，提供泌乳師和產後護理師教育資源與試用品，讓她們成為品牌最有公信力的推廣者，進一步強化「醫療通路認可」的品牌定位。</p>
+        </div>
+      </div>
+
+      <div class="extra-item">
+        <div class="ei-num">06</div>
+        <div>
+          <h4>🎪 婦幼展 / 媽媽教室 線下體驗強化</h4>
+          <p>孕哺兒已有辦理「媽媽教室」活動，建議系統化擴大：在婦幼展攤位設計「塞奶急救站」主題，提供現場試吃與衛教諮詢，並錄製現場互動影片作為線上內容素材。線下體驗是粉末劑型最有效的口感說服機會，也是建立與媽媽真實情感連結的重要場合。</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <strong>孕哺兒 Mamacare × 行銷策略分析報告</strong><br>
+  本報告基於公開網路資訊整理分析，僅供行銷規劃參考使用 · 2026年4月
+</footer>
+
+</body>
+</html>
